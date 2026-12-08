@@ -90,16 +90,24 @@
     return `${year}-${m}-${d}`;
   }
 
+    const shortMonthNames = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
+
   function formatDisplayDate(isoStr) {
     if (!isoStr) return "Select date";
-    const parts = isoStr.split("-").map(Number);
-    const dateObj = new Date(parts[0], parts - 1, parts);
-    return dateObj.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric"
-    });
+    const parts = String(isoStr).split("-");
+    if (parts.length !== 3) return isoStr;
+    const year = parseInt(parts[0], 10);
+    const monthIndex = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    if (isNaN(year) || isNaN(monthIndex) || isNaN(day) || !shortMonthNames[monthIndex]) {
+      return isoStr;
+    }
+    return `${shortMonthNames[monthIndex]} ${day}, ${year}`;
   }
+
 
   // =========================================================================
   // 3. SCOPED SAP FIORI HORIZON STYLES
